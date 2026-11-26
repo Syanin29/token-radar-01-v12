@@ -1,0 +1,15 @@
+# token-radar-01 v12 — runs log (builder session 479857e7-2798-467b-800e-16945722622e, 2026-11-26)
+
+## EV-sorted build (first, before the gate finding)
+- build /tmp/tr-v12-out: 758 in, 198 out, OOS x2.98; board fdcf8e37…, data 76abfa29…, dossier 86c62239… (1,242,548 bytes)
+- verify 23/23 PASS; soak 10/10 PASS; shots 3/3, 0 JS errors; measure-v12 PASS (shot 1: 7 rows y=571; shot 2: 7/7 steps; shot 3: 0 overlaps)
+- gate 6/7 FAIL — sorted_by_value: implied rises at 90/197 rank boundaries (EV order) → REVERT (see VALIDATION §15.2)
+- verdict sensitivity: base FARM 47 / MARGINAL 104 / SKIP 47; single-constant ±20% 0–11 flips; refined recurring gas 39 flips (all MARGINAL→SKIP)
+
+## Reverted build (implied order, final)
+- build /tmp/tr-v12-out: 758 in, 198 out, OOS x2.98; board 48064537…, data d99517a5…, dossier e94c099c… (1,323,150 bytes)
+- verify 23/23 PASS; soak 10/10 PASS; gate 7/7 PASS; shots 3/3, 0 JS errors (shot 2: integrity right=1029 < drawer 1040, checksum verified; shot 3: 43/198, first lift +95)
+- measure-v12 exit 0 (shot 1: table top y=571, 7 rows of 41px; shot 2: 7/7 steps, TVL select right=1026; shot 3: 0 overlaps, 10th rows 875/898)
+- grader 2× as nobody (/output root-owned mode 777): exit 0 + 0, byte-identical; board/data hashes match /tmp
+- verdict sensitivity re-run: identical numbers (base 47/104/47; recurring gas 39 flips) — full output /tmp/v12-sensitivity-final.txt
+- quota re-checked at build end: can submit now = no (entries 6/6, reputation) — unchanged
